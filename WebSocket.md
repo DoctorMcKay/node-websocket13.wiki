@@ -1,5 +1,32 @@
 A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connection or an incoming one. Once it's established, there is no real difference. Each `WebSocket` is single-use-only. Once disconnected, you need to create a new one.
 
+- [Constructor](#constructor)
+- [Options](#options)
+    - [pingInterval](#pinginterval)
+    - [pingTimeout](#pingtimeout)
+    - [pingFailures](#pingfailures)
+    - [headers](#headers)
+    - [protocols](#protocols)
+    - [connection](#connection)
+- [Properties](#properties)
+    - [options](#options-1)
+    - [hostname](#hostname)
+    - [port](#port)
+    - [path](#path)
+    - [headers](#headers-1)
+    - [handshakeData](#handshakedata)
+    - [remoteAddress](#remoteaddress)
+    - [state](#state)
+    - [extensions](#extensions)
+    - [protocol](#protocol)
+- [Methods](#methods)
+    - [data(key[, value\])](#datakey-value)
+    - [disconnect([code\][, reason\])](#disconnectcode-reason)
+    - [send(data)](#senddata)
+    - [createMessageStream(type)](#createmessagestreamtype)
+- [Events](#events)
+    - TODO
+
 # Constructor
 
 To construct a new WebSocket client, use this signature:
