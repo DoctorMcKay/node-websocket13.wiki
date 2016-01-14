@@ -1,4 +1,4 @@
-This is the documentation wiki for [`node-websocket13`](https://www.npmjs.com/package/websocket13). This is a module for node.js which allows you to create clients and servers for the [WebSocket v13 protocol](https://github.com/DoctorMcKay/wiki/WebSocket Protocol).
+This is the documentation wiki for [`node-websocket13`](https://www.npmjs.com/package/websocket13). This is a module for node.js which allows you to create clients and servers for the [WebSocket v13 protocol](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket Protocol).
 
 # Installation
 
@@ -6,7 +6,7 @@ Just install it from npm:
 
     $ npm install websocket13
 
-Exports the `WS13` namespace-object, which contains some [enums](https://github.com/DoctorMcKay/node-websocket13/blob/master/lib/index.js), [`WebSocket`](https://github.com/DoctorMcKay/wiki/WebSocket), and [`WebSocketServer`](https://github.com/DoctorMcKay/wiki/WebSocketServer).
+Exports the `WS13` namespace-object, which contains some [enums](https://github.com/DoctorMcKay/node-websocket13/blob/master/lib/index.js), [`WebSocket`](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket), and [`WebSocketServer`](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocketServer).
 
 # Example
 
