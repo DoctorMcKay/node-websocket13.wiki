@@ -1,0 +1,199 @@
+A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connection or an incoming one. Once it's established, there is no real difference. Each `WebSocket` is single-use-only. Once disconnected, you need to create a new one.
+
+# Constructor
+
+To construct a new WebSocket client, use this signature:
+
+    WebSocket(uri[, options])
+
+`uri` should be a string containing the URI to which you want to connect. The protocol must be either `ws://` for
+insecure, or `wss://` for secure. For example: `wss://username:password@echo.websocket.org:443/?query=string`. These portions are optional:
+
+- auth: If you don't want to use HTTP basic authorization, omit this portion
+- port: If omitted, port 80 will be used for insecure, or 443 for secure
+- path: If omitted, the path `/` will be used
+- query: Not sent to server if omitted
+
+`options` should be an object containing zero or more of the properties in the following section. You can omit it if
+you don't wish to pass any options.
+
+The WebSocket will immediately attempt to connect after being constructed. If you want to reconnect after being
+disconnected, you should construct a new one.
+
+# Options
+
+### pingInterval
+
+Defaults to `10000`. The time in milliseconds between `Ping` requests that we send to the server automatically.
+
+### pingTimeout
+
+Defaults to `10000`. The time in milliseconds that we will wait for a `Pong` in reply to a `Ping` request (controlled
+by the `pingInterval` option).
+
+### pingFailures
+
+Defaults to `3`. After this many `Ping` requests timeout, the WebSocket will be closed and `error` will be emitted
+with `message` equaling `Ping timeout`.
+
+### headers
+
+An object containing any HTTP headers which will be added to the connection handshake. The following headers are
+reserved for internal use and will be ignored:
+
+- Host
+- Upgrade
+- Connection
+- Sec-WebSocket-Version
+- Sec-WebSocket-Protocol
+- Sec-WebSocket-Extensions
+- Sec-WebSocket-Key
+
+### protocols
+
+An array of strings containing acceptable subprotocols. These will be sent to the server in the connection handshake
+and if any are acceptable, the server will choose one. The chosen subprotocol will be assigned to the `protocol`
+property in the [`connected`](#connected) event.
+
+### connection
+
+An object containing select properties from `http.request` (or `https.request`):
+
+- `localAddress` - The local IP address to connect from
+- `auth` - `username:password` string to use for HTTP Basic authorization
+
+**The following only apply to secure connections:**
+
+- `pfx` - Certificate, Private key and CA certificates to use for SSL. Default `null`.
+- `key` - Private key to use for SSL. Default `null`.
+- `passphrase` - A string of passphrase for the private key or pfx. Default `null`.
+- `cert` - Public x509 certificate to use. Default `null`.
+- `ca` - A string, `Buffer` or array of strings or `Buffer`s of trusted certificates in PEM format. If this is omitted several well known "root" CAs will be used, like VeriSign. These are used to authorize connections.
+- `ciphers` - A string describing the ciphers to use or exclude. Consult [OpenSSL's docs](https://www.openssl.org/docs/apps/ciphers.html#CIPHER_LIST_FORMAT) for details on the format.
+- `rejectUnauthorized` - If `true`, the server certificate is verified against the list of supplied CAs. An `error` event is emitted if verification fails. Verification happens at the connection level, before the handshake request is sent. Default `true`.
+- `secureProtocol` - The SSL method to use, e.g. SSLv3_method to force SSL version 3. The possible values depend on your installation of OpenSSL and are defined in the constant [`SSL_METHODS`](https://www.openssl.org/docs/ssl/ssl.html#DEALING_WITH_PROTOCOL_METHODS).
+
+# Properties
+
+### options
+
+**Read-only.** The options object which you provided to the constructor.
+
+### hostname
+
+**Client socket only.** The hostname or IP address of the server to which we're connected.
+
+### port
+
+**Client socket only.** The port to which we're connected on the server.
+
+### path
+
+**Client socket only.** The request path of the handshake.
+
+### headers
+
+**Client socket only.** An object containing the HTTP headers we sent in the handshake.
+
+### handshakeData
+
+**Server socket only.** The data object from the `handshake` event.
+
+### remoteAddress
+
+The IP address of the remote endpoint. This is the socket's `remoteAddress` value, converted to IPv4 if applicable.
+
+### state
+
+A value from the `WS13.State` enum representing our current connection state.
+
+### extensions
+
+An array containing the WebSocket extensions which are currently in use. Currently, none are supported so this will be empty.
+
+### protocol
+
+The subprotocol chosen by the server, if any. `null` if none.
+
+# Methods
+
+### data(key[, value])
+
+Associate any arbitrary data with this `WebSocket`. If `value` is undefined, returns the current value of `key`. If it's defined, sets `key` to that `value` and returns the previous value.
+
+### disconnect([code][, reason])
+- `code` - A value from the `WS13.StatusCode` enum describing why we're disconnecting. Defaults to `NormalClosure`.
+- `reason` - An optional string explaining why we're disconnecting. Does not need to be human-readable. Defaults to empty.
+
+Begins our side of the disconnection process. [`disconnected`](#disconnected) will be emitted when fully disconnected. You cannot send any more data after calling `disconnect()`.
+
+This `code` and `reason` will be sent to the remote endpoint. Many endpoints will echo back the same values in their `Close` frame, resulting in the same `code` and `reason` in the [`disconnected`](#disconnected) event.
+
+### send(data)
+- `data` - Either a `string` or `Buffer` containing the data you want to send
+
+Sends either UTF-8 string or binary data to the server. If `data` is a `string`, it must be valid UTF-8. Otherwise, it
+must be a `Buffer` containing the binary data you wish to send. Since the WebSocket protocol has transparent framing,
+unlike plain TCP, the data will be received in one whole message. Therefore, one `send()` call maps to exactly one
+received message on the other side.
+
+The message will be queued and sent after every message before it is sent. If you have an ongoing
+[`StreamedOutgoingMessage`](#streamedoutgoingmessage), it will be delayed until after the entire stream is sent.
+
+### createMessageStream(type)
+- `type` - A value from the `WS13.FrameType.Data` enum representing what kind of data is to be sent
+
+Creates and returns a new [`StreamedOutgoingMessage`](#streamedoutgoingmessage) object. See the [`StreamedOutgoingMessage` documentation](#streamedoutgoingmessage)
+for more information.
+
+# Events
+
+### connected
+- `details` - An object containing details about your connection
+    - `httpVersion` - The HTTP version used by the server
+    - `responseCode` - The HTTP response code sent by the server (always `101`)
+    - `responseText` - The HTTP response text sent by the server (usually `Switching Protocols`)
+    - `headers` - An object containing the HTTP headers received from the server
+
+Emitted when we successfully establish a WebSocket connection to the server. At this point, the [`state`](#state)
+property will equal `WS13.State.Connected`, the [`extensions`](#extensions) array will be populated with any extensions
+that are in use, and the [`protocol`](#protocol) property will be defined with the subprotocol selected by the server,
+if any. You can now safely send and receive data.
+
+### disconnected
+- `code` - A value from the `WS13.StatusCode` enum
+- `reason` - A string (possibly empty) which may or may not be human-readable describing why you disconnceted
+- `initiatedByUs` - `true` if we initiated this disconnection, or `false` if the server condition did
+
+Emitted when we're disconnected from the server. Not emitted if we're disconnected due to an error; see [`error`](#error)
+in that case.
+
+### error
+- `err` - An `Error` object
+
+Emitted when a fatal error causes our connection to fail (while connecting) or be disconnected (while connected). Under
+certain conditions, `err` may contain zero or more of these properties:
+
+- `responseCode` - The HTTP status code we received if the error occurred during the handshake
+- `responseText` - The HTTP status text we received if the error occurred during the handshake
+- `httpVersion` - The HTTP version employed by the server if the error occurred during the handshake
+- `headers` - An object containing the HTTP headers we received from the server if the error occurred during the handshake
+- `expected` - A string containing the `Sec-WebSocket-Accept` value we expected to receive, if the error occurred because we didn't
+- `actual` - A string containing the actual `Sec-WebSocket-Accept` value we received, if the error occurred because it didn't match what we expected
+- `state` - The connection state at the time of error. Always present.
+- `code` - A value from the `WS13.StatusCode` enum, if the error occurred after the WebSocket connection was established
+
+### message
+- `type` - A value from the `WS13.FrameType.Data` enum describing what type of data we received
+- `data` - The data we received
+
+Emitted when we receive a complete message from the server. If `type` is `Text`, then `data` is a UTF-8 string.
+If `type` is `Binary`, then `data` is a `Buffer`.
+
+### streamedMessage
+- `type` - A value from the `WS13.FrameType.Data` enum descrbing what type of data we're receiving
+- `stream` - A [`StreamedIncomingMessage`](#streamedincomingmessage) object
+
+Emitted when we receive the first part of a fragmented frame. See the [`StreamedIncomingMessage`](#streamedincomingmessage)
+section for more information about this. If this event isn't handled, then fragmented incoming frames will be buffered
+internally, and [`message`](#message) will be emitted when the entire message is received, as normal.
