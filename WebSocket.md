@@ -25,7 +25,11 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [send(data)](#senddata)
     - [createMessageStream(type)](#createmessagestreamtype)
 - [Events](#events)
-    - TODO
+    - [connected](#connected)
+    - [disconnected](#disconnected)
+    - [error](#error)
+    - [message](#message)
+    - [streamedMessage](#streamedMessage)
 
 # Constructor
 
@@ -165,12 +169,12 @@ unlike plain TCP, the data will be received in one whole message. Therefore, one
 received message on the other side.
 
 The message will be queued and sent after every message before it is sent. If you have an ongoing
-[`StreamedOutgoingMessage`](#streamedoutgoingmessage), it will be delayed until after the entire stream is sent.
+[`StreamedOutgoingMessage`](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedOutgoingMessage), it will be delayed until after the entire stream is sent.
 
 ### createMessageStream(type)
 - `type` - A value from the `WS13.FrameType.Data` enum representing what kind of data is to be sent
 
-Creates and returns a new [`StreamedOutgoingMessage`](#streamedoutgoingmessage) object. See the [`StreamedOutgoingMessage` documentation](#streamedoutgoingmessage)
+Creates and returns a new [`StreamedOutgoingMessage`](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedOutgoingMessage) object. See the [`StreamedOutgoingMessage` documentation](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedOutgoingMessage)
 for more information.
 
 # Events
@@ -219,8 +223,8 @@ If `type` is `Binary`, then `data` is a `Buffer`.
 
 ### streamedMessage
 - `type` - A value from the `WS13.FrameType.Data` enum descrbing what type of data we're receiving
-- `stream` - A [`StreamedIncomingMessage`](#streamedincomingmessage) object
+- `stream` - A [`StreamedIncomingMessage`](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedIncomingMessage) object
 
-Emitted when we receive the first part of a fragmented frame. See the [`StreamedIncomingMessage`](#streamedincomingmessage)
-section for more information about this. If this event isn't handled, then fragmented incoming frames will be buffered
+Emitted when we receive the first part of a fragmented frame. See [`StreamedIncomingMessage`](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedIncomingMessage)
+for more information about this. If this event isn't handled, then fragmented incoming frames will be buffered
 internally, and [`message`](#message) will be emitted when the entire message is received, as normal.
