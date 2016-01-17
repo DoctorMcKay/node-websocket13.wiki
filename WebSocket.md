@@ -8,6 +8,7 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [headers](#headers)
     - [protocols](#protocols)
     - [connection](#connection)
+    - [handshakeBody](#handshakebody)
 - [Properties](#properties)
     - [options](#options-1)
     - [hostname](#hostname)
@@ -103,6 +104,10 @@ An object containing select properties from `http.request` (or `https.request`):
 - `ciphers` - A string describing the ciphers to use or exclude. Consult [OpenSSL's docs](https://www.openssl.org/docs/apps/ciphers.html#CIPHER_LIST_FORMAT) for details on the format.
 - `rejectUnauthorized` - If `true`, the server certificate is verified against the list of supplied CAs. An `error` event is emitted if verification fails. Verification happens at the connection level, before the handshake request is sent. Default `true`.
 - `secureProtocol` - The SSL method to use, e.g. SSLv3_method to force SSL version 3. The possible values depend on your installation of OpenSSL and are defined in the constant [`SSL_METHODS`](https://www.openssl.org/docs/ssl/ssl.html#DEALING_WITH_PROTOCOL_METHODS).
+
+### handshakeBody
+
+A string containing a request body to send in the handshake. Using this automatically adds a `Content-Length` header, but you should add a `Content-Type` header with the appropriate value.
 
 # Properties
 
