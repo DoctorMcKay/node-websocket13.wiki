@@ -238,4 +238,6 @@ internally, and [`message`](#message) will be emitted when the entire message is
 ### latency
 - `pingTime` - Round-trip time in milliseconds
 
+**v1.1.1 or later is required to use this event.**
+
 Emitted when we receive a `Pong` in response to one of our `Ping` requests.
