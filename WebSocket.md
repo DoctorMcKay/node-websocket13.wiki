@@ -31,6 +31,7 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [error](#error)
     - [message](#message)
     - [streamedMessage](#streamedMessage)
+    - [latency](#latency)
 
 # Constructor
 
@@ -233,3 +234,8 @@ If `type` is `Binary`, then `data` is a `Buffer`.
 Emitted when we receive the first part of a fragmented frame. See [`StreamedIncomingMessage`](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedIncomingMessage)
 for more information about this. If this event isn't handled, then fragmented incoming frames will be buffered
 internally, and [`message`](#message) will be emitted when the entire message is received, as normal.
+
+### latency
+- `pingTime` - Round-trip time in milliseconds
+
+Emitted when we receive a `Pong` in response to one of our `Ping` requests.
