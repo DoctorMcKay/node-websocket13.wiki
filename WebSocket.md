@@ -160,7 +160,7 @@ Associate any arbitrary data with this `WebSocket`. If `value` is undefined, ret
 
 ### disconnect([code][, reason])
 - `code` - A value from the `WS13.StatusCode` enum describing why we're disconnecting. Defaults to `NormalClosure`.
-- `reason` - An optional string explaining why we're disconnecting. Does not need to be human-readable. Defaults to empty.
+- `reason` - An optional string explaining why we're disconnecting. Does not need to be human-readable. Defaults to empty. MUST be no more than 123 bytes when UTF-8 encoded.
 
 Begins our side of the disconnection process. [`disconnected`](#disconnected) will be emitted when fully disconnected. You cannot send any more data after calling `disconnect()`.
 
