@@ -79,8 +79,8 @@ This binds to the server's `upgrade` event. If nothing else has bound to that ev
     - `headers` - An object containing the HTTP request's headers
     - `httpVersion` - The client's HTTP version. For example, `1.1`
     - `origin` - The value of the client's `Origin` HTTP header, or `null` if none. If you expect browser connections and your data is sensitive or uses client authorization (for example, cookies or HTTP authentication), **you should validate this**.
-    - `extensions` - An array containing the client's supported extensions. Currently empty as extensions are not supported.
-    - `selectedExtensions` - An array containing extensions supported by both the client and the server, and which will be used for this connection. Currently empty as extensions are not supported.
+    - `extensions` - A [`websocket-extensions`](https://www.npmjs.com/package/websocket-extensions) container which is already initialized with built-in extensions (currently only permessage-deflate).
+    - `selectedExtensions` - The value of the `Sec-WebSocket-Extensions` header that we will send back, containing all activated extensions.
     - `protocols` - An array containing the client's supported subprotocols. Empty array if none.
     - `selectedProtocol` - A string containing the first subprotocol sent by the client which the server also supports. This subprotocol will be used for this connection. `null` if none.
     - auth` - A string containing the client's HTTP authentication credentials. For example, `aladdin:opensesame`. `null` if none.
@@ -108,6 +108,7 @@ The signature of `accept` is:
     - `headers` - An object containing the HTTP headers you want to send back
     - `protocol` - A string containing the subprotocol you want to use for this connection. You only need to use this if you want to override the one that was selected by the server automatically. `null` to use none.
     - `options` - An object containing the [options](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket#options) you want to use for the new `WebSocket` object which will be created, if you want to override any defaults.
+    - `extensions` - If you want to override which extensions this connection will use, this should be a `websocket-extensions` container with your desired extensions added to it. Make sure you haven't called `generateResponse()` yet; that will be done internally.
 
 ### connection
 - `socket` - A [`WebSocket`](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket) object
