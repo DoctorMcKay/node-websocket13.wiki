@@ -110,6 +110,10 @@ An object containing select properties from `http.request` (or `https.request`):
 
 A string containing a request body to send in the handshake. Using this automatically adds a `Content-Length` header, but you should add a `Content-Type` header with the appropriate value.
 
+### extensions
+
+Should be a [`websocket-extensions`](https://www.npmjs.com/package/websocket-extensions) container with all extensions you want to support added to it. If not supplied, then one will be created automatically and populated with all built-in extensions (currently only permessage-deflate).
+
 # Properties
 
 ### options
@@ -146,7 +150,7 @@ A value from the `WS13.State` enum representing our current connection state.
 
 ### extensions
 
-An array containing the WebSocket extensions which are currently in use. Currently, none are supported so this will be empty.
+The [`websocket-extensions`](https://www.npmjs.com/package/websocket-extensions) container that's being used for this connection.
 
 ### protocol
 
@@ -193,9 +197,7 @@ for more information.
     - `headers` - An object containing the HTTP headers received from the server
 
 Emitted when we successfully establish a WebSocket connection to the server. At this point, the [`state`](#state)
-property will equal `WS13.State.Connected`, the [`extensions`](#extensions) array will be populated with any extensions
-that are in use, and the [`protocol`](#protocol) property will be defined with the subprotocol selected by the server,
-if any. You can now safely send and receive data.
+property will equal `WS13.State.Connected` and the [`protocol`](#protocol) property will be defined with the subprotocol selected by the server, if any. You can now safely send and receive data.
 
 ### disconnected
 - `code` - A value from the `WS13.StatusCode` enum
