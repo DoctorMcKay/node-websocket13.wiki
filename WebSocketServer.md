@@ -83,7 +83,7 @@ This binds to the server's `upgrade` event. If nothing else has bound to that ev
     - `selectedExtensions` - The value of the `Sec-WebSocket-Extensions` header that we will send back, containing all activated extensions.
     - `protocols` - An array containing the client's supported subprotocols. Empty array if none.
     - `selectedProtocol` - A string containing the first subprotocol sent by the client which the server also supports. This subprotocol will be used for this connection. `null` if none.
-    - auth` - A string containing the client's HTTP authentication credentials. For example, `aladdin:opensesame`. `null` if none.
+    - `auth` - A string containing the client's HTTP authentication credentials. For example, `aladdin:opensesame`. `null` if none.
     - `cookies` - An object containing the cookies sent by the client. Keys are cookie names and values are cookie values.
     - `remoteAddress` - The IP address of the client. For example, `192.168.0.5` or `2001:cdba::3257:9652`
     - `socket` - The raw `Socket` object for this connection
