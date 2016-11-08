@@ -6,6 +6,7 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [pingTimeout](#pingtimeout)
     - [pingFailures](#pingfailures)
     - [headers](#headers)
+    - [cookies](#cookies)
     - [protocols](#protocols)
     - [connection](#connection)
     - [handshakeBody](#handshakebody)
@@ -78,10 +79,15 @@ reserved for internal use and will be ignored:
 - Host
 - Upgrade
 - Connection
+- Cookie
 - Sec-WebSocket-Version
 - Sec-WebSocket-Protocol
 - Sec-WebSocket-Extensions
 - Sec-WebSocket-Key
+
+### cookies
+
+An object containing any cookies you wish to send in this connection. Keys are cookie names, and values are cookie values. Names cannot contain `=` or `;`, and values will be URL-encoded before being sent.
 
 ### protocols
 
