@@ -211,8 +211,7 @@ property will equal `WS13.State.Connected` and the [`protocol`](#protocol) prope
 - `reason` - A string (possibly empty) which may or may not be human-readable describing why you disconnceted
 - `initiatedByUs` - `true` if we initiated this disconnection, or `false` if the server condition did
 
-Emitted when we're disconnected from the server. Not emitted if we're disconnected due to an error; see [`error`](#error)
-in that case.
+Emitted when we're disconnected from the server (as a client) or on a child WebSocket when the client disconnects. Not emitted if we're disconnected due to an error; see [`error`](#error) in that case.
 
 ### error
 - `err` - An `Error` object
