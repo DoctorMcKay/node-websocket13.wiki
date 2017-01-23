@@ -27,6 +27,7 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [disconnect(\[code\]\[, reason\])](#disconnectcode-reason)
     - [send(data)](#senddata)
     - [createMessageStream(type)](#createmessagestreamtype)
+    - [sendPing(\[callback\])](#sendpingcallback)
 - [Events](#events)
     - [connected](#connected)
     - [disconnected](#disconnected)
@@ -193,6 +194,15 @@ The message will be queued and sent after every message before it is sent. If yo
 
 Creates and returns a new [`StreamedOutgoingMessage`](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedOutgoingMessage) object. See the [`StreamedOutgoingMessage` documentation](https://github.com/DoctorMcKay/node-websocket13/wiki/StreamedOutgoingMessage)
 for more information.
+
+### sendPing([callback])
+- `callback` - A function to be called when a pong is recevied. Has no arguments.
+
+**v1.3.0 or later is required to use this method**
+
+Sends a ping frame to the other endpoint on demand. Once they reply (if they do), the provided callback will be fired. Callback is optional, and if omitted then the ping will just be sent and the reply will be ignored.
+
+Note that this has no relation to the automatic ping options, and the reply to this will not emit the `latency` event.
 
 # Events
 
