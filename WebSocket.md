@@ -77,7 +77,6 @@ with `message` equaling `Ping timeout`.
 An object containing any HTTP headers which will be added to the connection handshake. The following headers are
 reserved for internal use and will be ignored:
 
-- Host
 - Upgrade
 - Connection
 - Cookie
@@ -85,6 +84,12 @@ reserved for internal use and will be ignored:
 - Sec-WebSocket-Protocol
 - Sec-WebSocket-Extensions
 - Sec-WebSocket-Key
+
+As of v1.4.0, you can override the `Host` header. This might be useful if you need to connect securely by an IP but the server's certificate only contains hostnames. For example, this will work instead of failing with error `Hostname/IP doesn't match certificate's altnames: "IP: 174.129.224.73 is not in the cert's list: "`:
+
+```js
+new WebSocket("wss://174.129.224.73", {"headers": {"host": "echo.websocket.org"}});
+```
 
 ### cookies
 
