@@ -23,6 +23,8 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [extensions](#extensions-1)
     - [protocol](#protocol)
 - [Methods](#methods)
+    - [getPeerCertificate(\[detailed\])](#getpeercertificate-detailed)
+    - [getSecurityProtocol()](#getsecurityprotocol)
     - [data(key\[, value\])](#datakey-value)
     - [disconnect(\[code\]\[, reason\])](#disconnectcode-reason)
     - [send(data)](#senddata)
@@ -170,6 +172,14 @@ The [`websocket-extensions`](https://www.npmjs.com/package/websocket-extensions)
 The subprotocol chosen by the server, if any. `null` if none.
 
 # Methods
+
+### getPeerCertificate([detailed])
+
+Same as [`tls.TLSSocket.getPeerCertificate`](https://nodejs.org/api/tls.html#tls_tlssocket_getpeercertificate_detailed). Returns `null` if the current connection is not secure.
+
+### getSecurityProtocol()
+
+Same as [`tls.TLSSocket.getProtocol`](https://nodejs.org/api/tls.html#tls_tlssocket_getprotocol). Returns `null` if the current connection is not secure.
 
 ### data(key[, value])
 
