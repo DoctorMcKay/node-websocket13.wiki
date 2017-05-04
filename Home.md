@@ -1,4 +1,4 @@
-This is the documentation wiki for [`node-websocket13`](https://www.npmjs.com/package/websocket13). This is a module for node.js which allows you to create clients and servers for the [WebSocket v13 protocol](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket Protocol).
+This is the documentation wiki for [`node-websocket13`](https://www.npmjs.com/package/websocket13). This is a module for node.js which allows you to create clients and servers for the [WebSocket v13 protocol](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket+Protocol).
 
 - [Installation](#installation)
 - [Features](#features)
