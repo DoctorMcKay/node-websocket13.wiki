@@ -12,7 +12,7 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [handshakeBody](#handshakebody)
     - [extensions](#extensions)
     - [httpProxy](#httpproxy)
-    - [proxytimeout](#proxytimeout)
+    - [proxyTimeout](#proxytimeout)
 - [Properties](#properties)
     - [options](#options-1)
     - [hostname](#hostname)
