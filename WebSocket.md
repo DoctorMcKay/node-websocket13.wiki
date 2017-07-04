@@ -11,6 +11,8 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [connection](#connection)
     - [handshakeBody](#handshakebody)
     - [extensions](#extensions)
+    - [httpProxy](#httpproxy)
+    - [proxytimeout](#proxytimeout)
 - [Properties](#properties)
     - [options](#options-1)
     - [hostname](#hostname)
@@ -128,6 +130,18 @@ A string containing a request body to send in the handshake. Using this automati
 ### extensions
 
 Should be a [`websocket-extensions`](https://www.npmjs.com/package/websocket-extensions) container with all extensions you want to support added to it. If not supplied, then one will be created automatically and populated with all built-in extensions (currently only permessage-deflate).
+
+### httpProxy
+
+**v1.6.0 or later is required to use this option**
+
+If you want to connect via an HTTP(S) proxy, provide the proxy URL here. Include the username and password in the URL, if applicable. Example: `http://user:pass@1.2.3.4:12345`
+
+### proxyTimeout
+
+**v1.6.0 or later is required to use this option**
+
+If connecting via an [HTTP proxy](#httpproxy), you can customize the length of time (in milliseconds) that will be allowed for connecting to the proxy before it times out. Default is `5000` (5 seconds).
 
 # Properties
 
