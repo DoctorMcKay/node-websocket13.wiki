@@ -137,6 +137,8 @@ Should be a [`websocket-extensions`](https://www.npmjs.com/package/websocket-ext
 
 If you want to connect via an HTTP(S) proxy, provide the proxy URL here. Include the username and password in the URL, if applicable. Example: `http://user:pass@1.2.3.4:12345`
 
+A conformant HTTP proxy will allow both secure and insecure WebSocket connections; it is not necessary to use an HTTPS proxy for secure WebSocket connections. Secure WebSocket connections will establish a secure TLS tunnel through the proxy; the proxy will be unable to snoop on the traffic (provided you verify the remote certificate (the default behavior, unless `rejectUnauthorized` is set to false) and no untrusted CA certificates have been used). It is also possible to use an HTTPS proxy, although this is untested.
+
 ### proxyTimeout
 
 **v1.6.0 or later is required to use this option**
