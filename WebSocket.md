@@ -32,6 +32,7 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [send(data)](#senddata)
     - [createMessageStream(type)](#createmessagestreamtype)
     - [sendPing(\[callback\])](#sendpingcallback)
+    - [setTimeout(timeout\[, callback\])](#settimeouttimeout-callback)
 - [Events](#events)
     - [connected](#connected)
     - [disconnected](#disconnected)
@@ -39,6 +40,7 @@ A `WebSocket` is a connection to a remote endpoint. It may be an outgoing connec
     - [message](#message)
     - [streamedMessage](#streamedMessage)
     - [latency](#latency)
+    - [timeout](#timeout)
 
 # Constructor
 
@@ -239,6 +241,24 @@ Sends a ping frame to the other endpoint on demand. Once they reply (if they do)
 
 Note that this has no relation to the automatic ping options, and the reply to this will not emit the `latency` event.
 
+### setTimeout(timeout[, callback])
+- `timeout` - Your desired timeout, in milliseconds
+- `callback` - Optional. If a function is passed here, it's added as a one-time event listener for the `timeout` event
+
+**v1.7.0 or later is required to use this method**
+
+This is functionally identical to Node.js' built-in [socket.setTimeout](https://nodejs.org/api/net.html#net_socket_settimeout_timeout_callback).
+
+Sets the socket to timeout after `timeout` milliseconds of inactivity on the socket. By default `WebSocket` do not have a timeout.
+
+When an idle timeout is triggered the socket will receive a `'timeout'` event but the connection will not be severed. The user must manually call [`socket.disconnect()`](#disconnectcode-reason) to end the connection.
+
+If `timeout` is 0, then the existing idle timeout is disabled.
+
+The optional `callback` parameter will be added as a one time listener for the [`'timeout'`](#timeout) event.
+
+"Inactivity" is defined as a period of time that lacks either a connect event (i.e. the initial connection of a client WebSocket will reset the timeout) or the receipt of a full non-control frame (but not necessarily a message, i.e. the receipt of a continuation frame will reset the timeout).
+
 # Events
 
 ### connected
@@ -294,3 +314,9 @@ internally, and [`message`](#message) will be emitted when the entire message is
 **v1.1.1 or later is required to use this event.**
 
 Emitted when we receive a `Pong` in response to one of our `Ping` requests.
+
+### timeout
+
+**v1.7.0 or later is required to use this event.**
+
+Emitted if the socket times out from inactivity. This is only to notify that the socket has been idle. The user must manually close the connection.
