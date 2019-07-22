@@ -113,7 +113,7 @@ An object containing select properties from `http.request` (or `https.request`):
 
 - `localAddress` - The local IP address to connect from
 - `auth` - `username:password` string to use for HTTP Basic authorization
-- `agent` - If you want to customize how connections are established, you can pass an instance of `http.Agent` (or `https.Agent`) here. **Note:** Using a custom Agent supersedes the `httpProxy` option. If you use a custom Agent, any specified `httpProxy` will be ignored. You are expected to handle proxying yourself if you want to use a custom Agent.
+- `agent` - **v2.1.0** If you want to customize how connections are established, you can pass an instance of `http.Agent` (or `https.Agent`) here. **Note:** Using a custom Agent supersedes the `httpProxy` option. If you use a custom Agent, any specified `httpProxy` will be ignored. You are expected to handle proxying yourself if you want to use a custom Agent.
 
 **The following only apply to secure connections:**
 
@@ -125,7 +125,7 @@ An object containing select properties from `http.request` (or `https.request`):
 - `ciphers` - A string describing the ciphers to use or exclude. Consult [OpenSSL's docs](https://www.openssl.org/docs/apps/ciphers.html#CIPHER_LIST_FORMAT) for details on the format.
 - `rejectUnauthorized` - If `true`, the server certificate is verified against the list of supplied CAs. An `error` event is emitted if verification fails. Verification happens at the connection level, before the handshake request is sent. Default `true`.
 - `secureProtocol` - The SSL method to use, e.g. SSLv3_method to force SSL version 3. The possible values depend on your installation of OpenSSL and are defined in the constant [`SSL_METHODS`](https://www.openssl.org/docs/ssl/ssl.html#DEALING_WITH_PROTOCOL_METHODS).
-- `servername` - The server name to use in SNI. Defaults to the host you're connecting to.
+- `servername` - **v2.1.0** The server name to use in SNI. Defaults to the host you're connecting to.
 
 ### handshakeBody
 
