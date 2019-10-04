@@ -14,7 +14,7 @@ Exports the `WS13` namespace-object, which contains some [enums](https://github.
 
 # Features
 
-- Very lightweight. Only one dependency (directly; two dependencies counting nested dependencies).
+- Very lightweight. Only four dependencies (directly; seven counting nested dependencies).
 - No native dependencies
 - Easy-to-use API
 - Supports the latest version of the WebSocket protocol
@@ -24,6 +24,7 @@ Exports the `WS13` namespace-object, which contains some [enums](https://github.
 - Supports both UTF-8 and binary data
 - Transparent framing removes the need to buffer the TCP connection yourself
 - `Stream` interface to which data can be written or piped, and appear on the other side as a single message
+- Supports deflate compression both as a client and as a server
 
 # Example
 
