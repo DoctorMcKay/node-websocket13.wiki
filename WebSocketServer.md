@@ -6,6 +6,7 @@ A `WebSocketServer` is a server which accepts incoming WebSocket connections. It
     - [pingTimeout](#pingtimeout)
     - [pingFailures](#pingfailures)
     - [protocols](#protocols)
+    - [permessageDeflate](#permessagedeflate)
 - [Properties](#properties)
     - [options](#options-1)
     - [protocols](#protocols-1)
@@ -42,6 +43,12 @@ Defaults to `3`. The default [`pingFailures`](https://github.com/DoctorMcKay/nod
 ### protocols
 
 Defaults to `[]`. An array of strings containing the subprotocols that this server supports. On connection, the server will choose the first subprotocol sent by the client which is in this array. If none match, the server won't choose a subprotocol. The chosen subprotocol [can be overridden per-connection](#handshake).
+
+### permessageDeflate
+
+**v2.2.0 or later is required to use this option**
+
+Defaults to `true`. If true, then incoming connections will automatically have `permessage-deflate` added to their supported extensions. This can be overridden per-connection in the `handshake` event if you wish.
 
 # Properties
 
