@@ -20,18 +20,18 @@ When using ES6 module syntax:
 import {
 	// Classes you can directly instantiate
 	WebSocket,
-    WebSocketServer,
-    
-    // Enums
+	WebSocketServer,
+
+	// Enums
 	State,
-    FrameType,
-    StatusCode,
-    
-    // Following are only useful for their TypeScript definitions
-    WebSocketServerConnection,
-    StreamedIncomingMessage,
-    StreamedOutgoingMessage,
-    HandshakeData    
+	FrameType,
+	StatusCode,
+
+	// Following are only useful for their TypeScript definitions
+	WebSocketServerConnection,
+	StreamedIncomingMessage,
+	StreamedOutgoingMessage,
+	HandshakeData
 } from 'websocket13';
 ```
 
@@ -47,12 +47,12 @@ const WS13 = require('websocket13');
 ### Object Documentation
 
 - Enums
-    - [State](https://github.com/DoctorMcKay/node-websocket13/blob/master/src/enums/State.ts)
-    - [FrameType](https://github.com/DoctorMcKay/node-websocket13/blob/master/src/enums/FrameType.ts)
-    - [StatusCode](https://github.com/DoctorMcKay/node-websocket13/blob/master/src/enums/StatusCode.ts)
+	- [State](https://github.com/DoctorMcKay/node-websocket13/blob/master/src/enums/State.ts)
+	- [FrameType](https://github.com/DoctorMcKay/node-websocket13/blob/master/src/enums/FrameType.ts)
+	- [StatusCode](https://github.com/DoctorMcKay/node-websocket13/blob/master/src/enums/StatusCode.ts)
 - Classes
-    - [WebSocket](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket)
-    - [WebSocketServer](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocketServer)
+	- [WebSocket](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocket)
+	- [WebSocketServer](https://github.com/DoctorMcKay/node-websocket13/wiki/WebSocketServer)
 
 # Features
 
@@ -83,54 +83,54 @@ better to run the included echo-server.ts script in the examples directory.
 import {WebSocket, FrameType, StatusCode} from 'websocket13';
 
 var socket = new WebSocket('wss://ws.postman-echo.com/raw', {
-  pingInterval: 10000, // default
-  pingTimeout: 10000,  // default
-  pingFailures: 3,     // default
-  headers: {
-    Origin: 'http://example.com'
-  },
-  protocols: ['some_subprotocol', 'some_other_subprotocol'],
-  connection: {
-    auth: 'aladdin:opensesame',       // HTTP Basic authorization
-    rejectUnauthorized: false         // to not reject self-signed or otherwise invalid certificates
-  }
+	pingInterval: 10000, // default
+	pingTimeout: 10000,  // default
+	pingFailures: 3,     // default
+	headers: {
+		Origin: 'http://example.com'
+	},
+	protocols: ['some_subprotocol', 'some_other_subprotocol'],
+	connection: {
+		auth: 'aladdin:opensesame',       // HTTP Basic authorization
+		rejectUnauthorized: false         // to not reject self-signed or otherwise invalid certificates
+	}
 });
 
 socket.on('connected', (info) => {
-  console.log(`Successfully connected to echo server with HTTP version ${info.httpVersion}, HTTP status code ${info.responseCode}, and HTTP status text ${info.responseText}. Headers follow.`);
-  console.log(info.headers);
+	console.log(`Successfully connected to echo server with HTTP version ${info.httpVersion}, HTTP status code ${info.responseCode}, and HTTP status text ${info.responseText}. Headers follow.`);
+	console.log(info.headers);
 
-  socket.send('This is a string message.');
+	socket.send('This is a string message.');
 
-  // postman's echo server seems to choke on binary messages
-  /*let buffer = Buffer.alloc(8);
-  buffer.writeUInt32BE(1337, 0);
-  buffer.writeUInt32BE(8675309, 4);
-  socket.send(buffer);*/
+	// postman's echo server seems to choke on binary messages
+	/*let buffer = Buffer.alloc(8);
+	buffer.writeUInt32BE(1337, 0);
+	buffer.writeUInt32BE(8675309, 4);
+	socket.send(buffer);*/
 
-  setTimeout(() => {
-    socket.disconnect(StatusCode.NormalClosure, 'Bye bye!');
-  }, 5000);
+	setTimeout(() => {
+		socket.disconnect(StatusCode.NormalClosure, 'Bye bye!');
+	}, 5000);
 });
 
 socket.on('message', (type, data) => {
-  switch (type) {
-    case FrameType.Data.Text:
-      console.log(`Received text: ${data}`);
-      break;
+	switch (type) {
+		case FrameType.Data.Text:
+			console.log(`Received text: ${data}`);
+			break;
 
-    case FrameType.Data.Binary:
-      console.log(`Received binary data containing two integers: ${data.readUInt32BE(0)} and ${data.readUInt32BE(4)}`);
-      break;
-  }
+		case FrameType.Data.Binary:
+			console.log(`Received binary data containing two integers: ${data.readUInt32BE(0)} and ${data.readUInt32BE(4)}`);
+			break;
+	}
 });
 
 socket.on('disconnected', function (code, reason, initiatedByUs) {
-  console.log(`Disconnected from echo server with code ${code} and reason string '${reason}'. Disconnection ${initiatedByUs ? 'was' : 'was NOT'} initiated by us.`);
+	console.log(`Disconnected from echo server with code ${code} and reason string '${reason}'. Disconnection ${initiatedByUs ? 'was' : 'was NOT'} initiated by us.`);
 });
 
 socket.on('error', function (err) {
-  console.log(`Fatal error: ${err.message}`);
+	console.log(`Fatal error: ${err.message}`);
 });
 
 ```
