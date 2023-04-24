@@ -232,7 +232,7 @@ defined, sets `key` to that `value` and returns the previous value.
 
 ### disconnect([code][, reason])
 
-- `code` - A value from the `WS13.StatusCode` enum describing why we're disconnecting. Defaults to `NormalClosure`.
+- `code` - A value from the `StatusCode` enum describing why we're disconnecting. Defaults to `NormalClosure`.
 - `reason` - An optional string explaining why we're disconnecting. Does not need to be human-readable. Defaults to
   empty. MUST be no more than 123 bytes when UTF-8 encoded.
 
@@ -241,6 +241,8 @@ You cannot send any more data after calling `disconnect()`.
 
 This `code` and `reason` will be sent to the remote endpoint. Many endpoints will echo back the same values in
 their `Close` frame, resulting in the same `code` and `reason` in the [`disconnected`](#disconnected) event.
+
+In addition to using a value from the `StatusCode` enum, codes 4000-4999 are available for your own definition and use.
 
 ### send(data)
 
@@ -311,7 +313,7 @@ selected by the server, if any. You can now safely send and receive data.
 
 ### disconnected
 
-- `code` - A value from the `WS13.StatusCode` enum
+- `code` - A value from the `StatusCode` enum, or a number 4000-4999
 - `reason` - A string (possibly empty) which may or may not be human-readable describing why you disconnceted
 - `initiatedByUs` - `true` if we initiated this disconnection, or `false` if the server condition did
 
